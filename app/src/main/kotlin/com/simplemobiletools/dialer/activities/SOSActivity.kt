@@ -13,7 +13,9 @@ import com.simplemobiletools.dialer.R
 import com.simplemobiletools.dialer.adapters.SOSContactsAdapter
 import com.simplemobiletools.dialer.databinding.ActivitySosBinding
 import com.simplemobiletools.dialer.helpers.Config
+import com.simplemobiletools.dialer.helpers.ConferenceCallManager
 import com.simplemobiletools.dialer.models.SOSContact
+import java.util.UUID
 
 class SOSActivity : SimpleActivity() {
     private val binding by viewBinding(ActivitySosBinding::inflate)
@@ -73,7 +75,7 @@ class SOSActivity : SimpleActivity() {
                 val name = nameEditText.text.toString()
                 val number = numberEditText.text.toString()
                 if (name.isNotEmpty() && number.isNotEmpty()) {
-                    val newContact = SOSContact(System.currentTimeMillis().toInt(), name, number)
+                    val newContact = SOSContact(UUID.randomUUID().toString(), name, number)
                     val sosContacts = config.getSOSContacts()
                     sosContacts.add(newContact)
                     config.saveSOSContacts(sosContacts)

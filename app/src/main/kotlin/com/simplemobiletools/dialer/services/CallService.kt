@@ -11,6 +11,7 @@ import com.simplemobiletools.dialer.extensions.isOutgoing
 import com.simplemobiletools.dialer.extensions.powerManager
 import com.simplemobiletools.dialer.helpers.CallManager
 import com.simplemobiletools.dialer.helpers.CallNotificationManager
+import com.simplemobiletools.dialer.helpers.ConferenceCallManager
 import com.simplemobiletools.dialer.helpers.NoCall
 
 class CallService : InCallService() {

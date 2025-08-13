@@ -36,6 +36,7 @@
         app:showAsAction="ifRoom" />
     <item
         android:id="@+id/sos"
+        android:icon="@drawable/ic_sos_vector"
         android:title="@string/sos"
         app:showAsAction="ifRoom" />
     <item
