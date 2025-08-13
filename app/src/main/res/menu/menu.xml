@@ -35,6 +35,10 @@
         android:title="@string/column_count"
         app:showAsAction="ifRoom" />
     <item
+        android:id="@+id/sos"
+        android:title="@string/sos"
+        app:showAsAction="ifRoom" />
+    <item
         android:id="@+id/settings"
         android:icon="@drawable/ic_settings_cog_vector"
         android:title="@string/settings"

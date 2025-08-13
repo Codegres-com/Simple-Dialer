@@ -69,6 +69,13 @@
     <!-- Speed dial -->
     <string name="speed_dial">Speed dial</string>
     <string name="manage_speed_dial">Manage speed dial</string>
+    <string name="sos">SOS</string>
+    <string name="add_sos_contact">Add SOS contact</string>
+    <string name="edit_sos_contact">Edit SOS contact</string>
+    <string name="name">Name</string>
+    <string name="number">Number</string>
+    <string name="edit">Edit</string>
+    <string name="delete">Delete</string>
     <string name="speed_dial_label">Click on a number to assign a contact to it. You can then quickly call the given contact by long pressing the given number at the dialer.</string>
 
     <!-- Settings -->

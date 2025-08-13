@@ -30,6 +30,7 @@ class CallService : InCallService() {
     override fun onCallAdded(call: Call) {
         super.onCallAdded(call)
         CallManager.onCallAdded(call)
+        ConferenceCallManager.registerCallback(call)
         CallManager.inCallService = this
         call.registerCallback(callListener)
 

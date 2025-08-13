@@ -8,11 +8,25 @@ import com.google.gson.reflect.TypeToken
 import com.simplemobiletools.commons.helpers.BaseConfig
 import com.simplemobiletools.dialer.extensions.getPhoneAccountHandleModel
 import com.simplemobiletools.dialer.extensions.putPhoneAccountHandle
+import com.simplemobiletools.dialer.models.SOSContact
 import com.simplemobiletools.dialer.models.SpeedDial
 
 class Config(context: Context) : BaseConfig(context) {
     companion object {
         fun newInstance(context: Context) = Config(context)
+    }
+
+    var sosContacts: String
+        get() = prefs.getString(SOS_CONTACTS, "[]")!!
+        set(sosContacts) = prefs.edit().putString(SOS_CONTACTS, sosContacts).apply()
+
+    fun getSOSContacts(): ArrayList<SOSContact> {
+        val sosContactsType = object : TypeToken<List<SOSContact>>() {}.type
+        return Gson().fromJson<ArrayList<SOSContact>>(sosContacts, sosContactsType) ?: ArrayList()
+    }
+
+    fun saveSOSContacts(sosContacts: ArrayList<SOSContact>) {
+        this.sosContacts = Gson().toJson(sosContacts)
     }
 
     fun getSpeedDialValues(): ArrayList<SpeedDial> {

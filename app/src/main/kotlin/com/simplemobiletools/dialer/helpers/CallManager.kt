@@ -180,13 +180,11 @@ class CallManager {
         }
 
         fun merge() {
-            val conferenceableCalls = call!!.conferenceableCalls
-            if (conferenceableCalls.isNotEmpty()) {
-                call!!.conference(conferenceableCalls.first())
-            } else {
-                if (call!!.hasCapability(Call.Details.CAPABILITY_MERGE_CONFERENCE)) {
-                    call!!.mergeConference()
-                }
+            val conferenceableCalls = call?.conferenceableCalls
+            if (conferenceableCalls?.isNotEmpty() == true) {
+                call?.conference(conferenceableCalls.first())
+            } else if (call?.hasCapability(Call.Details.CAPABILITY_MERGE_CONFERENCE) == true) {
+                call?.mergeConference()
             }
         }
 
